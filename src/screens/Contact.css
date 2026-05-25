@@ -206,6 +206,7 @@ font-size:18px;
 transition:all 0.3s ease;
 }
 
+
 .contact-info:hover .icon-box{
 transform:scale(1.1);
 background:#f8e6a9;
@@ -228,58 +229,3 @@ object-fit:cover;
 transition:transform 0.5s ease;
 }
 
-
-
-/* FOOTER */
-
-.footer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: #312604;
-    color: white;
-    padding: 60px 80px;
-    gap: 40px;
-}
-.footer h3 {
-    font-size: 20px;
-}
-
-.footer h4 {
-    font-size: 20px;
-}
-
-.footer p {
-    color: #ddd;
-    transition: 0.3s;
-    font-size: 16px;
-     margin-bottom:5px;
-}
-
-.footer p:hover {
-    color: #f5c842;
-    cursor: pointer;
-}
-
-.footer a {
-    text-decoration: none;
-    color: #ddd;
-  
-}
-
-.footer a:visited {
-    color: #ddd;
-      font-size: 16px;
-      
-}
-
-.footer a:hover {
-    color: #f5c842;
-}
-
-.copyright {
-    text-align: center;
-    background: #312604;
-    color: #ddd;
-    padding: 15px;
-    font-size: 14px;
-}

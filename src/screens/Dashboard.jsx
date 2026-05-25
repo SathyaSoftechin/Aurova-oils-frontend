@@ -1,17 +1,103 @@
 import "./Dashboard.css";
-import {   FaBell,
+import {
+  FaBell,
   FaUser,
   FaSignOutAlt,
   FaUsers,
   FaBox,
   FaShoppingCart,
   FaCog,
-  FaClipboardList } from "react-icons/fa";
-  import { HiOutlineInbox, HiOutlineDocumentText} from "react-icons/hi";
+  FaClipboardList
+} from "react-icons/fa";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer
+} from "recharts";
+import { HiOutlineInbox, HiOutlineDocumentText } from "react-icons/hi";
 import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
 
-export default function Dashboard(){
-  return(
+const BASE_URL = "http://18.61.100.138:8080";
+
+export default function Dashboard() {
+
+  const [data, setData] = useState({});
+  const [recentOrders, setRecentOrders] = useState([]);
+  const [monthlyData, setMonthlyData] = useState([]);
+
+  // 🔥 FETCH DASHBOARD DATA
+  const fetchDashboard = async () => {
+    const token = localStorage.getItem("token");
+
+    try {
+      const res = await fetch(`${BASE_URL}/api/admin/dashboard`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      const result = await res.json();
+      setData(result);
+
+    } catch (err) {
+      console.error("Dashboard error", err);
+    }
+  };
+
+  // 🔥 FETCH RECENT ORDERS
+  const fetchRecentOrders = async () => {
+    const token = localStorage.getItem("token");
+
+    try {
+      const res = await fetch(`${BASE_URL}/api/admin/dashboard/recent-orders`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      const result = await res.json();
+      setRecentOrders(result);
+
+    } catch (err) {
+      console.error("Orders error", err);
+    }
+  };
+
+  const fetchMonthlySales = async () => {
+    const token = localStorage.getItem("token");
+
+    try {
+      const res = await fetch(`${BASE_URL}/api/admin/dashboard/monthly-sales`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      const result = await res.json();
+
+      const formatted = result.map(item => ({
+        name: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][item.month - 1],
+        revenue: item.revenue
+      }));
+
+      setMonthlyData(formatted);
+
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  useEffect(() => {
+    fetchDashboard();
+    fetchRecentOrders();
+    fetchMonthlySales();
+  }, []);
+
+  return (
 
     <div className="dashboard-layout">
 
@@ -36,13 +122,21 @@ export default function Dashboard(){
           <FaUsers /> Customers
         </NavLink>
 
-        <NavLink to="/reviews" className="menu">
-           <HiOutlineInbox /> Reviews
+        <NavLink to="/banners" className="menu">
+          Banners
         </NavLink>
-         
-         <NavLink to="/content" className="menu">
-  <HiOutlineDocumentText /> Content management
-</NavLink>
+
+        <NavLink to="/coupons" className="menu">
+          Coupons
+        </NavLink>
+
+        <NavLink to="/reviews" className="menu">
+          <HiOutlineInbox /> Reviews
+        </NavLink>
+
+        <NavLink to="/content" className="menu">
+          <HiOutlineDocumentText /> Content management
+        </NavLink>
 
         <NavLink to="/settings" className="menu">
           <FaCog /> Settings
@@ -55,15 +149,14 @@ export default function Dashboard(){
 
         {/* TOPBAR */}
         <div className="topbar">
-          <input placeholder="Search here...................." className="search"/>
+          <input placeholder="Search here..." className="search" />
 
           <div className="top-icons">
-            <FaBell/>
-            <FaUser/>
-            <FaSignOutAlt/>
+            <FaBell />
+            <FaUser />
+            <FaSignOutAlt />
           </div>
         </div>
-
 
         {/* DASHBOARD CONTENT */}
         <div className="dashboard">
@@ -78,32 +171,40 @@ export default function Dashboard(){
 
             <div className="card">
               <p>Total Sales</p>
-              <h2>₹1,24,580</h2>
-              <span className="green">+12.5%</span>
+              <h2>₹{data.totalRevenue || 0}</h2>
             </div>
 
             <div className="card">
               <p>Total Orders</p>
-              <h2>645</h2>
-              <span className="green">+8.2%</span>
+              <h2>{data.totalOrders || 0}</h2>
             </div>
 
             <div className="card">
               <p>New Customers</p>
-              <h2>129</h2>
-              <span className="green">+12.5%</span>
+              <h2>{data.totalUsers || 0}</h2>
             </div>
 
             <div className="card">
               <p>Low Stock Alerts</p>
-              <h2>2</h2>
-              <span className="red">-2</span>
+              <h2>{data.lowStock || 0}</h2>
             </div>
 
           </div>
 
+          <div className="chart-box">
+            <h3>Monthly Sales</h3>
 
-          {/* TABLE */}
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={monthlyData}>
+                <XAxis dataKey="name" />
+                <YAxis />
+                <Tooltip />
+                <Bar dataKey="revenue" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* RECENT ORDERS TABLE */}
           <div className="orders">
 
             <h3>Recent Orders</h3>
@@ -120,45 +221,25 @@ export default function Dashboard(){
               </thead>
 
               <tbody>
-                <tr>
-                  <td>ORD-2345</td>
-                  <td>Radhika</td>
-                  <td>₹1250</td>
-                  <td><span className="status progress">Inprogress</span></td>
-                  <td>10 min ago</td>
-                </tr>
 
-                <tr>
-                  <td>ORD-2346</td>
-                  <td>Sanjay</td>
-                  <td>₹800</td>
-                  <td><span className="status done">Completed</span></td>
-                  <td>5 min ago</td>
-                </tr>
+                {recentOrders.map((o) => (
+                  <tr key={o.id}>
+                    <td>ORD-{o.id}</td>
+                    <td>{o.fullName}</td>
+                    <td>₹{o.totalAmount}</td>
 
-                <tr>
-                  <td>ORD-2347</td>
-                  <td>Priya</td>
-                  <td>₹2150</td>
-                  <td><span className="status pending">Pending</span></td>
-                  <td>20 min ago</td>
-                </tr>
+                    <td>
+                      <span className={`status ${o.status.toLowerCase()}`}>
+                        {o.status}
+                      </span>
+                    </td>
 
-                <tr>
-                  <td>ORD-2348</td>
-                  <td>Amit</td>
-                  <td>₹1700</td>
-                  <td><span className="status progress">Inprogress</span></td>
-                  <td>15 min ago</td>
-                </tr>
+                    <td>
+                      {new Date(o.createdAt).toLocaleTimeString()}
+                    </td>
+                  </tr>
+                ))}
 
-                <tr>
-                  <td>ORD-2349</td>
-                  <td>Neha</td>
-                  <td>₹950</td>
-                  <td><span className="status cancel">Cancelled</span></td>
-                  <td>30 min ago</td>
-                </tr>
               </tbody>
 
             </table>

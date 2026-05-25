@@ -1,402 +1,5 @@
-// import "./Home.css";
-// import { useState, useEffect } from "react";
-// import { 
-// FaShoppingCart,
-// FaHeart,
-// FaUser,
-// FaSeedling,
-// FaLeaf,
-// FaShieldAlt,
-// FaFlask,
-// FaBell
-// } from "react-icons/fa";
-// import { NavLink } from "react-router-dom";
-// // import { BASE_URL } from "../config";
-
-// import heroOil from "../images/herooil.png";
-// import oil1 from "../images/OIL.png";
-// import oil2 from "../images/OIL.png";
-// import oil3 from "../images/OIL.png";
-
-// export default function App() {
-
-// const [products,setProducts] = useState([]);
-// const [favorites,setFavorites] = useState([]);
-// const [cart,setCart] = useState([]);
-// const [showAll,setShowAll] = useState(false);
-
-// const BASE_URL = "http://192.168.88.23:8080";
-
-// useEffect(()=>{
-
-// fetch(`${BASE_URL}/api/products`)
-// .then((res)=>res.json())
-// .then((data)=>{
-// console.log("Products:",data)
-// setProducts(data)
-// })
-// .catch((err)=>{
-// console.log(err)
-// })
-
-// },[])
-
-// const toggleFavorite = (id)=>{
-// if(favorites.includes(id)){
-// setFavorites(favorites.filter(item=>item!==id))
-// }else{
-// setFavorites([...favorites,id])
-// }
-// }
-
-// const toggleCart = (id)=>{
-// if(cart.includes(id)){
-// setCart(cart.filter(item=>item!==id))
-// }else{
-// setCart([...cart,id])
-// }
-// }
-
-// const benefits = [
-// {icon:<FaHeart/>,title:"Heart Healthy"},
-// {icon:<FaLeaf/>,title:"Rich in Antioxidants"},
-// {icon:<FaSeedling/>,title:"Natural & Chemical Free"},
-// {icon:<FaShieldAlt/>,title:"Cold Pressed Process"},
-// {icon:<FaHeart/>,title:"Improves Digestion"}
-// ];
-
-// const promises = [
-// "100% Natural",
-// "Traditional Cold Pressed",
-// "No Preservatives",
-// "Farm to Kitchen",
-// "Lab Tested Quality"
-// ];
-
-// return (
-// <div>
-
-// {/* NAVBAR */}
-
-// <nav className="navbar">
-
-// <h2>Aurova Oils</h2>
-
-// <ul className="nav-links">
-
-// <li>
-// <NavLink to="/" className={({isActive}) => isActive ? "active" : ""}>
-// Home
-// </NavLink>
-// </li>
-
-// <li>
-// <NavLink to="/about" className={({isActive}) => isActive ? "active" : ""}>
-// About Us
-// </NavLink>
-// </li>
-
-// <li>
-// <NavLink to="/oils" className={({isActive}) => isActive ? "active" : ""}>
-// Oils
-// </NavLink>
-// </li>
-
-// <li>
-// <NavLink to="/benefits" className={({isActive}) => isActive ? "active" : ""}>
-// Health Benefits
-// </NavLink>
-// </li>
-
-// <li>
-// <NavLink to="/contact" className={({isActive}) => isActive ? "active" : ""}>
-// Contact Us
-// </NavLink>
-// </li>
-
-// </ul>
-
-// <div className="nav-icons">
-
-// <NavLink to="/cart" className={({isActive}) => isActive ? "icon active" : "icon"}>
-// <FaShoppingCart/>
-// </NavLink>
-
-// <NavLink to="/wishlist" className={({isActive}) => isActive ? "icon active" : "icon"}>
-// <FaHeart/>
-// </NavLink>
-
-// <NavLink to="/notifications" className={({isActive}) => isActive ? "icon active" : "icon"}>
-// <FaBell/>
-// </NavLink>
-
-// <NavLink to="/profile" className={({isActive}) => isActive ? "icon active" : "icon"}>
-// <FaUser/>
-// </NavLink>
-
-// </div>
-
-// </nav>
-
-// {/* HERO */}
-
-// <section className="hero">
-
-// <div className="hero-text">
-
-// <span className="badge">100% Cold Pressed & Natural</span>
-
-// <h1>
-// Pure & Natural <br />
-// <span>Cooking Oils</span> for Healthy Living
-// </h1>
-
-// <p>
-// Cold-pressed chemical-free oils made from the finest seeds.
-// </p>
-
-// <div className="hero-buttons">
-// <button className="btn-primary">Shop Oils</button>
-// <button className="btn-outline">Explore Benefits</button>
-// </div>
-
-// <div className="stats">
-
-// <div>
-// <h3>50K+</h3>
-// <p>Happy Customers</p>
-// </div>
-
-// <div>
-// <h3>8+</h3>
-// <p>Premium Oils</p>
-// </div>
-
-// <div>
-// <h3>100%</h3>
-// <p>Natural</p>
-// </div>
-
-// </div>
-
-// </div>
-
-// <div className="hero-right">
-
-// <img src={heroOil} className="hero-img"/>
-
-// <div className="oil-thumbnails">
-
-// <div className="thumb">
-// <img src={oil1}/>
-// </div>
-
-// <div className="thumb">
-// <img src={oil2}/>
-// </div>
-
-// <div className="thumb">
-// <img src={oil3}/>
-// </div>
-
-// </div>
-
-// </div>
-
-// </section>
-
-// {/* PRODUCTS */}
-
-// <section className="products">
-
-// <p className="collection">Our Collection</p>
-
-// <h2 className="product-title">
-// Featured <span>Premium Oils</span>
-// </h2>
-
-// <div className="product-grid">
-
-// {products.slice(0, showAll ? 6 : 3).map((item)=>(
-
-// <div className="card" key={item.id}>
-
-// <div
-// className={`wishlist ${favorites.includes(item.id) ? "active" : ""}`}
-// onClick={()=>toggleFavorite(item.id)}
-// >
-// <FaHeart/>
-// </div>
-
-// <div className="card-img">
-// <img src={`${BASE_URL}${item.imageUrl}`} alt={item.name}/>
-// </div>
-
-// <div className="card-info">
-
-// <div className="title-row">
-// <h3>{item.name}</h3>
-// <span className="price">₹{item.price}</span>
-// </div>
-
-// <p>{item.description}</p>
-
-// <button
-// className={`btn-cart ${cart.includes(item.id) ? "added" : ""}`}
-// onClick={()=>toggleCart(item.id)}
-// >
-// <FaShoppingCart/>
-// {cart.includes(item.id) ? " Remove Cart" : " Add to Cart"}
-// </button>
-
-// {/* PRODUCT DETAILS NAVIGATION */}
-
-// <NavLink to={`/productdescription/${item.id}`} className="details">
-// View Details
-// </NavLink>
-
-// </div>
-
-// </div>
-
-// ))}
-
-// </div>
-
-// <div className="view-all">
-
-// <button
-// className="view-btn"
-// onClick={()=>setShowAll(!showAll)}
-// >
-// {showAll ? "Close Oils" : "View all Oils"}
-// </button>
-
-// </div>
-
-// </section>
-
-// {/* HEALTH BENEFITS */}
-
-// <section className="benefits">
-
-// <p className="benefit-small">Why Natural Oils?</p>
-
-// <h2 className="benefit-title">
-// Health <span>Benefits</span>
-// </h2>
-
-// <div className="benefit-grid">
-
-// {benefits.map((item,index)=>(
-// <div className="benefit-card" key={index}>
-
-// <div className="benefit-icon">
-// {item.icon}
-// </div>
-
-// <h4>{item.title}</h4>
-
-// <p>
-// Rich in monounsaturated fats that support cardiovascular health.
-// </p>
-
-// </div>
-// ))}
-
-// </div>
-
-// </section>
-
-// {/* WHY CHOOSE OUR OILS */}
-
-// <section className="promise">
-
-// <p className="promise-small">Our Promise</p>
-
-// <h2 className="promise-title">
-// Why Choose <span>Our Oils</span>
-// </h2>
-
-// <div className="promise-grid">
-
-// <div className="promise-card">
-// <div className="promise-icon"><FaLeaf/></div>
-// <h3>100% Natural</h3>
-// <p>Pure oils with no blending or adulteration.</p>
-// </div>
-
-// <div className="promise-card">
-// <div className="promise-icon"><FaSeedling/></div>
-// <h3>Traditional Cold Pressed</h3>
-// <p>Wooden Ghani method preserves all nutrients.</p>
-// </div>
-
-// <div className="promise-card">
-// <div className="promise-icon"><FaShieldAlt/></div>
-// <h3>No Preservatives</h3>
-// <p>Zero chemicals, zero preservatives, zero compromise.</p>
-// </div>
-
-// <div className="promise-card">
-// <div className="promise-icon"><FaShoppingCart/></div>
-// <h3>Farm to Kitchen</h3>
-// <p>Direct sourcing from trusted farmers.</p>
-// </div>
-
-// <div className="promise-card">
-// <div className="promise-icon"><FaFlask/></div>
-// <h3>Lab Tested Quality</h3>
-// <p>Every batch tested for purity and safety.</p>
-// </div>
-
-// </div>
-
-// </section>
-
-// {/* FOOTER */}
-
-// <footer className="footer">
-
-// <div>
-// <h3>Aurova Oils</h3>
-// <p>
-// Natural cold pressed oils preserving
-// nutrients and authentic taste.
-// </p>
-// </div>
-
-// <div>
-// <h4>Quick Links</h4>
-// <p>Home</p>
-// <p>Oils</p>
-// <p>About</p>
-// <p>Contact</p>
-// </div>
-
-// <div>
-// <h4>Customer Support</h4>
-// <p>FAQ</p>
-// <p>Shipping Policy</p>
-// <p>Refund Policy</p>
-// <p>Privacy Policy</p>
-// <p>Terms & Conditions</p>
-// </div>
-
-// <div>
-// <h4>Contact Us</h4>
-// <p>Mumbai India</p>
-// <p>+91 98765 43210</p>
-// <p>Email: oils@gmail.com</p>
-// </div>
-
-// </footer>
-
-// </div>
-// );
-// }
-
 import "./Home.css";
+import "./footer.css";
 import { useState, useEffect } from "react";
 import {
     FaShoppingCart,
@@ -412,9 +15,9 @@ import { NavLink, Link } from "react-router-dom";
 
 import { useNavigate } from "react-router-dom";
 import heroOil from "../images/herooil.png";
-import oil1 from "../images/OIL.png";
-import oil2 from "../images/OIL.png";
-import oil3 from "../images/OIL.png";
+import oil1 from "../images/oil.png";
+import oil2 from "../images/oil.png";
+import oil3 from "../images/oil.png";
 
 export default function App() {
     const navigate = useNavigate();
@@ -422,6 +25,15 @@ export default function App() {
     const [favorites, setFavorites] = useState([]);
     const [showAll, setShowAll] = useState(false);
     const [cartItems, setCartItems] = useState([]);
+    const [selectedVariants, setSelectedVariants] = useState({});
+    const [selectedSize, setSelectedSize] = useState('');
+    // const [wishlist, setWishlist] = useState([]);
+    const [wishlist, setWishlist] = useState({
+        products: [],
+        wishlistId: null
+    });
+    const [cartCount, setCartCount] = useState(0);
+    const [wishlistCount, setWishlistCount] = useState(0);
 
     const BASE_URL = "http://18.61.100.138:8080";
 
@@ -439,162 +51,209 @@ export default function App() {
 
     }, [])
 
-useEffect(() => {
-  const fetchWishlist = async () => {
-    try {
-      const token = localStorage.getItem("token");
+    const fetchCounts = async () => {
+        const token = localStorage.getItem("token");
+        if (!token) return;
 
-      const res = await fetch(`${BASE_URL}/api/wishlist`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+        try {
+            // CART
+            const cartRes = await fetch(`${BASE_URL}/api/cart`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
 
-      const data = await res.json();
+            if (cartRes.ok) {
+                const cartData = await cartRes.json();
+                setCartCount(cartData.items?.length || 0);
+            }
 
-      console.log("Wishlist API:", data);
+            // WISHLIST
+            const wishRes = await fetch(`${BASE_URL}/api/wishlist`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
 
-      const updatedData = (data.products || []).map(item => ({
-        ...item,
-        qty: item.qty || 1
-      }));
+            if (wishRes.ok) {
+                const wishData = await wishRes.json();
+                setWishlistCount(wishData.products?.length || 0);
+            }
 
-      setWishlist(updatedData);
+        } catch (err) {
+            console.log(err);
+        }
+    };
 
-    } catch (err) {
-      console.log(err);
-    }
-  };
+    useEffect(() => {
+        fetchCounts();
+    }, []);
 
-  fetchWishlist();
-}, []);
+    useEffect(() => {
+        const fetchWishlist = async () => {
+            try {
+                const token = localStorage.getItem("token");
 
-const fetchCart = async () => {
-  try {
-    const token = localStorage.getItem("token");
+                const res = await fetch(`${BASE_URL}/api/wishlist`, {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
 
-    const res = await fetch(`${BASE_URL}/api/cart`, {
-      headers: {
-        Authorization: `Bearer ${token}`
-      }
-    });
+                const data = await res.json();
 
-    const data = await res.json();
-    setCartItems(data.items || []);
+                console.log("Wishlist API:", data);
 
-  } catch (err) {
-    console.log(err);
-  }
-};
+                const updatedData = (data.products || []).map(item => ({
+                    ...item,
+                    qty: item.qty || 1
+                }));
 
-useEffect(() => {
-  fetchCart();
-}, []);
+                setWishlist(updatedData);
 
-const isInCart = (productId) => {
-  return cartItems.some(item => item.productId === productId);
-};
+                const map = {};
+                (data.products || []).forEach((item) => {
+                    const key = `${item.productId}-${item.size}`;
+                    map[key] = item.itemId;
+                });
 
+                setFavorites(map);
 
-const toggleFavorite = async (productId) => {
-  try {
-    const token = localStorage.getItem("token");
+            } catch (err) {
+                console.log(err);
+            }
+        };
 
-    if (favorites.includes(productId)) {
+        fetchWishlist();
+    }, []);
 
-      // ❌ REMOVE
-      await fetch(`${BASE_URL}/api/wishlist/${productId}`, {
-        method: "DELETE",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+    const fetchCart = async () => {
+        try {
+            const token = localStorage.getItem("token");
 
-      setFavorites(favorites.filter(id => id !== productId));
+            const res = await fetch(`${BASE_URL}/api/cart`, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            });
 
-    } else {
+            const data = await res.json();
+            setCartItems(data.items || []);
 
-      // ✅ ADD
-      await fetch(`${BASE_URL}/api/wishlist/${productId}`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+        } catch (err) {
+            console.log(err);
+        }
+    };
 
-      setFavorites([...favorites, productId]);
-    }
+    useEffect(() => {
+        fetchCart();
+    }, []);
 
-  } catch (error) {
-    console.error(error);
-  }
-};
+    const isInCart = (productId) => {
+        return cartItems.some(item => item.productId === productId);
+    };
 
 
-// const addToCartAPI = async (productId) => {
-//   try {
-//     const token = localStorage.getItem("token");
+    const toggleFavorite = async (productId) => {
+        try {
+            const token = localStorage.getItem("token");
 
-//     if (!token) {
-//       alert("Please login first ❌");
-//       return;
-//     }
+            if (!token) {
+                alert("Please login first ❌");
+                return;
+            }
 
-//     const response = await fetch(`${BASE_URL}/api/cart`, {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json",
-//         Authorization: `Bearer ${token}`
-//       },
-//       body: JSON.stringify({
-//         productId: productId,
-//         quantity: 1
-//       })
-//     });
+            const selectedVariant = selectedVariants[productId];
 
-//     if (!response.ok) {
-//       const err = await response.text();
-//       console.log(err);
-//       throw new Error("Failed");
-//     }
+            if (!selectedVariant) {
+                alert("Please select size");
+                return;
+            }
 
-//     alert("Added to cart ✅");
+            const key = `${productId}-${selectedVariant.size}`;
 
-//   } catch (error) {
-//     console.error("Cart error:", error);
-//     alert("Failed to add cart ❌");
-//   }
-// };
+            // 🔴 REMOVE
+            if (favorites[key]) {
+                const itemId = favorites[key];
 
-const addToCartAPI = async (productId) => {
-  try {
-    const token = localStorage.getItem("token");
+                await fetch(`${BASE_URL}/api/wishlist/${itemId}`, {
+                    method: "DELETE",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
 
-    if (!token) {
-      alert("Please login first ❌");
-      return;
-    }
+                const updated = { ...favorites };
+                delete updated[key];
+                setFavorites(updated);
 
-    const response = await fetch(`${BASE_URL}/api/cart`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`
-      },
-      body: JSON.stringify({
-        productId,
-        quantity: 1
-      })
-    });
+            } else {
+                // 🟢 ADD
+                const res = await fetch(
+                    `${BASE_URL}/api/wishlist/${productId}?size=${selectedVariant.size}`,
+                    {
+                        method: "POST",
+                        headers: {
+                            Authorization: `Bearer ${token}`,
+                        },
+                    }
+                );
 
-    if (!response.ok) throw new Error();
+                const data = await res.json();
 
-    await fetchCart(); // 🔥 IMPORTANT
+                // 🔥 find correct itemId from response
+                const addedItem = data.products.find(
+                    (p) =>
+                        p.productId === productId &&
+                        p.size === selectedVariant.size
+                );
 
-  } catch (error) {
-    console.error(error);
-  }
-};
+                if (!addedItem) return;
+
+                setFavorites({
+                    ...favorites,
+                    [key]: addedItem.itemId,
+                });
+            }
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const addToCartAPI = async (productId) => {
+        try {
+            const token = localStorage.getItem("token");
+            const selectedVariant = selectedVariants[productId];
+
+            if (!token) {
+                alert("Please login first ❌");
+                return;
+            }
+
+            // 🔥 SAME CHECK AS WISHLIST
+            if (!selectedVariant) {
+                alert("Please select size");
+                return;
+            }
+
+            const response = await fetch(`${BASE_URL}/api/cart`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    productId,
+                    quantity: 1,
+                    size: selectedVariant.size   // ✅ no null now
+                })
+            });
+
+            if (!response.ok) throw new Error();
+
+            await fetchCart();
+            fetchCounts();
+
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
     const benefits = [
         { icon: <FaHeart />, title: "Heart Healthy" },
@@ -619,7 +278,7 @@ const addToCartAPI = async (productId) => {
                         <NavLink to="/home" className={({ isActive }) => isActive ? "active" : ""}>
                             Home
                         </NavLink>
-                        
+
                     </li>
 
                     <li>
@@ -652,10 +311,12 @@ const addToCartAPI = async (productId) => {
 
                     <NavLink to="/cart" className={({ isActive }) => isActive ? "icon active" : "icon"}>
                         <FaShoppingCart />
+                        {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
                     </NavLink>
 
                     <NavLink to="/wishlist" className={({ isActive }) => isActive ? "icon active" : "icon"}>
                         <FaHeart />
+                        {wishlistCount > 0 && <span className="badge">{wishlistCount}</span>}
                     </NavLink>
 
                     <NavLink to="/notifications" className={({ isActive }) => isActive ? "icon active" : "icon"}>
@@ -688,18 +349,18 @@ const addToCartAPI = async (productId) => {
                     </p>
 
                     <div className="hero-buttons">
-               <button 
-               className="btn-primary"
-               onClick={() => navigate("/oils")}
-                >
-                Shop Oils
-                </button>
-            <button 
-            className="btn-outline"
-            onClick={() => navigate("/benefits")}
-            >
-            Explore Benefits
-            </button>
+                        <button
+                            className="btn-primary"
+                            onClick={() => navigate("/oils")}
+                        >
+                            Shop Oils
+                        </button>
+                        <button
+                            className="btn-outline"
+                            onClick={() => navigate("/benefits")}
+                        >
+                            Explore Benefits
+                        </button>
                     </div>
 
                     <div className="stats">
@@ -759,58 +420,102 @@ const addToCartAPI = async (productId) => {
 
                 <div className="product-grid">
 
-                    {products.slice(0, showAll ? 6 : 3).map((item) => (
+                    {products.slice(0, showAll ? 6 : 3).map((item) => {
 
-                        <div className="card" key={item.productId}>
+                        // const variants = item.variants ? JSON.parse(item.variants) : [];
+                        const safeParseArray = (value) => {
+                            try {
+                                if (!value) return [];
+                                const parsed = typeof value === "string" ? JSON.parse(value) : value;
+                                return parsed || [];
+                            } catch {
+                                return [];
+                            }
+                        };
 
-                            <div
-                                className={`wishlist ${favorites.includes(item.productId) ? "active" : ""}`}
-                                onClick={() => toggleFavorite(item.productId)}
-                            >
-                                <FaHeart />
-                            </div>
+                        const variants = safeParseArray(item.variants);
 
-                            <div className="card-img">
-                                <img src={`${BASE_URL}${item.imageUrl}`} alt={item.name} />
-                            </div>
+                        const selectedVariant = selectedVariants[item.productId];
 
-                            <div className="card-info">
+                        const key = selectedVariant
+                            ? `${item.productId}-${selectedVariant.size}`
+                            : null;
 
-                                <div className="title-row">
-                                    <h3>{item.name}</h3>
-                                    <span className="price">₹{item.price}</span>
+                        const isFavorite = key && favorites[key];
+
+                        return (
+
+                            <div className="card" key={item.productId}>
+
+                                <div
+                                    className={`wishlist ${isFavorite ? "active" : ""}`}
+                                    onClick={() => {
+                                        if (!selectedVariant) {
+                                            alert("Please select size");
+                                            return;
+                                        }
+                                        toggleFavorite(item.productId);
+                                    }}
+                                >
+                                    <FaHeart />
                                 </div>
 
-                                <p>{item.description}</p>
+                                <div className="card-img">
+                                    <img src={`${BASE_URL}${item.imageUrl}`} alt={item.name} />
+                                </div>
 
-                                {/* <button
-                                    className={`btn-cart ${cart.includes(item.productId) ? "added" : ""}`}
-                                    onClick={() => { toggleCart(item.productId);   addToCartAPI(item.productId); }}
-                                >
-                                    <FaShoppingCart />
-                                    {cart.includes(item.productId) ? " Remove Cart" : " Add to Cart"}
-                                </button> */}
-                                <button
-  className={`btn-cart ${isInCart(item.productId) ? "added" : ""}`}
-  onClick={() => addToCartAPI(item.productId)}
->
-  <FaShoppingCart />
-  {isInCart(item.productId) ? "Added" : "Add to Cart"}
-</button>
+                                <div className="card-info">
 
-                                {/* NAVIGATION TO PRODUCT PAGE */}
+                                    <div className="title-row">
+                                        <h3>{item.name}</h3>
+                                        <span className="price">
+                                            ₹{selectedVariants[item.productId]?.price || item.price}
+                                        </span>
+                                    </div>
 
-         {/* <NavLink to={`/animations`} className="details">
-  View Details
-</NavLink> */}
-<NavLink to={`/products/${item.productId}`} className="details">View Details</NavLink>
+                                    <p>{item.description}</p>
 
-        </div>
+                                    {variants.length > 0 && (
+                                        <select className="variant-dropdown"
+                                            value={selectedVariants[item.productId]?.size || ''}
+                                            onChange={(e) => {
+                                                const selected = variants.find(v => v.size === e.target.value)
+                                                if (!selected) return;
 
+                                                setSelectedVariants(prev => ({
+                                                    ...prev,
+                                                    [item.productId]: selected
+                                                }));
+                                            }}
+                                        >
+                                            <option value="">Select Size</option>
+                                            {variants.map((v, i) => (
+                                                <option key={i} value={v.size}>
+                                                    {v.size} - ₹{v.price}
+                                                </option>
 
-                        </div>
+                                            ))}
+                                        </select>
+                                    )}
 
-                    ))}
+                                    <button
+                                        className={`btn-cart ${isInCart(item.productId) ? "added" : ""}`}
+                                        onClick={() => addToCartAPI(item.productId)}
+                                    >
+                                        <FaShoppingCart />
+                                        {isInCart(item.productId) ? "Added" : "Add to Cart"}
+                                    </button>
+
+                                    <NavLink to={`/products/${item.productId}`} className="details">
+                                        View Details
+                                    </NavLink>
+
+                                </div>
+
+                            </div>
+
+                        );
+                    })}
 
                 </div>
 
@@ -920,12 +625,11 @@ const addToCartAPI = async (productId) => {
                     <div className="testimonial-card">
 
                         <div className="testimonial-user">
-                            <h3>Swetha</h3>
+                            <h3>Anusha</h3>
                         </div>
 
                         <p>
-                            "Best groundnut oil I have ever used. Natural taste and aroma
-                            that reminds me of my grandmother's cooking!"
+                            "I was looking for something more natural and this seems like a good choice. The taste feels clean and authentic."
                         </p>
 
                         <div className="stars">
@@ -938,7 +642,7 @@ const addToCartAPI = async (productId) => {
                     <div className="testimonial-card center">
 
                         <div className="testimonial-user">
-                            
+
                             <h3>Swetha</h3>
                         </div>
 
@@ -957,13 +661,12 @@ const addToCartAPI = async (productId) => {
                     <div className="testimonial-card">
 
                         <div className="testimonial-user">
-                    
-                            <h3>Swetha</h3>
+
+                            <h3>Vivekananda</h3>
                         </div>
 
                         <p>
-                            "Best groundnut oil I have ever used. Natural taste and aroma
-                            that reminds me of my grandmother's cooking!"
+                            "Pretty happy with the product so far. The aroma is mild and doesn’t overpower the dish, which I like"
                         </p>
 
                         <div className="stars">
@@ -979,44 +682,45 @@ const addToCartAPI = async (productId) => {
 
             <footer className="footer">
 
-                <div>
+                <div className="footer-logo-section">
+                    <img src="/auro_logo.png" alt="Aurova Oils Logo" className="footer-logo" />
                     <h3>Aurova Oils</h3>
                     <p>
-                         We produce natural oils using traditional cold-pressed
-            methods that preserve nutrients and flavor while ensuring
-            purity.
+                        We produce natural oils using traditional cold-pressed
+                        methods that preserve nutrients and flavor while ensuring
+                        purity.
                     </p>
                 </div>
 
                 <div>
                     <h4>Quick Links</h4>
-                    <Link to="/home"><p>Home</p></Link>
-                    <Link to="/oils"><p>All Oils</p></Link>
-                    <Link to="/benefits"><p>Health Benefits</p></Link>
-                    <Link to="/about"><p>About Us</p></Link>
-                    <Link to="/contact"><p>Contact</p></Link>
+                    <Link to="/home">Home</Link>
+                    <Link to="/oils">All Oils </Link>
+                    <Link to="/benefits">Health Benefits</Link>
+                    <Link to="/about">About Us</Link>
+                    <Link to="/contact">Contact</Link>
                 </div>
 
                 <div>
                     <h4>Customer Support</h4>
 
-                    <p>Privacy Policy</p>
+                    <Link to="/privacy">Privacy Policy</Link>
                     <p>Terms & Conditions</p>
                 </div>
 
                 <div>
                     <h4>Contact Us</h4>
-                    <p>Address: 123 Oil Street</p>
-                    <p>Mumbai, India</p>
-                    <p>Phone: +91 98765 43210</p>
-                    <p>Email: oils@gmail.com</p>
+                    <p>Address: SAI AGRO & FOOD PRODUCTS         #72-11-12,Subbarao peta mainroad, Lala Cheruvu, Rajamahendravaram, Eastgodavari, Andhra Pradesh - 533101, INDIA</p>
+
+                    <p>Phone: +91 82356 93569</p>
+                    <p>Email: saiagroandfoodproducts@gmail.com</p>
                 </div>
 
             </footer>
-            
-           <div className="copyright">
-© 2026 Aurova Oils. All rights reserved. Made with ❤️ for healthy living.
-</div>
+
+            <div className="copyright">
+                © 2026 Aurova Oils. All rights reserved. Made with ❤️ for healthy living.
+            </div>
         </div>
     );
 }

@@ -60,6 +60,7 @@
 
 /* ================= SIDEBAR ================= */
 .profile-sidebar-main {
+   height: calc(100vh - 120px);
   width: 250px;
   background: white;
   padding: 20px;
@@ -160,57 +161,4 @@
 
 .update-btn:hover {
   background: #b57f00;
-}
-/* FOOTER */
-
-.footer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: #312604;
-    color: white;
-    padding: 60px 80px;
-    gap: 40px;
-}
-.footer h3 {
-    font-size: 20px;
-}
-
-.footer h4 {
-    font-size: 20px;
-}
-
-.footer p {
-    color: #ddd;
-    transition: 0.3s;
-    font-size: 16px;
-     margin-bottom:5px;
-}
-
-
-.footer p:hover {
-    color: #f5c842;
-    cursor: pointer;
-}
-
-.footer a {
-    text-decoration: none;
-    color: #ddd;
-  
-}
-
-.footer a:visited {
-    color: #ddd;
-      font-size: 16px;
-}
-
-.footer a:hover {
-    color: #f5c842;
-}
-
-.copyright {
-    text-align: center;
-    background: #312604;
-    color: #ddd;
-    padding: 15px;
-    font-size: 14px;
 }

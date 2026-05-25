@@ -1,0 +1,36 @@
+.coupon-page {
+  padding: 20px;
+}
+
+.coupon-form {
+  margin-bottom: 20px;
+}
+
+.coupon-form input {
+  display: block;
+  margin: 10px 0;
+  padding: 8px;
+}
+
+.coupon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.coupon-card {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.coupon-card button {
+  margin-top: 10px;
+  background: red;
+  color: white;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  cursor: pointer;
+}

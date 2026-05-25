@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./Animations.css";
-import bottle from "../images/OIL.png";
+import "./footer.css";
+import bottle from "../images/oil.png";
 import {
   FaShoppingCart,
   FaHeart,
@@ -41,7 +42,7 @@ export default function Animations() {
   // 🔥 REDIRECT AFTER FULL ANIMATION
   useEffect(() => {
     const timer = setTimeout(() => {
-      navigate(`/productdescription/${id}`);
+      navigate(`/products/${productId}`);
     }, 3200);
 
     return () => clearTimeout(timer);
@@ -124,13 +125,13 @@ export default function Animations() {
         </div>
 
         {/* CENTER BOTTLE */}
-       <div className="center-img">
-  <img
-    src={bottle}
-    alt="oil"
-    className={`bottle ${startAnimation ? "start" : ""}`}
-  />
-</div>
+        <div className="center-img">
+          <img
+            src={bottle}
+            alt="oil"
+            className={`bottle ${startAnimation ? "start" : ""}`}
+          />
+        </div>
         {/* RIGHT TEXT */}
         <div className={`text right ${showText ? "show" : ""}`}>
           <div className="box" style={{ animationDelay: "0.2s" }}>Premium Quality Groundnuts</div>

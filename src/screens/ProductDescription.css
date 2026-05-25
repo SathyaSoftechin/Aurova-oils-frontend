@@ -287,6 +287,37 @@ color:#777;
 margin-bottom:50px;
 }
 
+.accordion-item {
+  border: 1px solid #ddd;
+  padding: 12px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.accordion-title {
+  font-weight: bold;
+}
+
+.accordion-content {
+  margin-top: 8px;
+  color: #555;
+}
+
+.nutrition-box {
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+.nutrition-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid #eee;
+}
+
 
 /* GRID */
 
@@ -295,57 +326,4 @@ display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:40px;
 transition: all 0.4s ease;
-}
-
-/* FOOTER */
-
-.footer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: #312604;
-    color: white;
-    padding: 60px 80px;
-    gap: 40px;
-}
-.footer h3 {
-    font-size: 20px;
-}
-
-.footer h4 {
-    font-size: 20px;
-}
-
-.footer p {
-    color: #ddd;
-    transition: 0.3s;
-    font-size: 16px;
-}
-
-.footer p:hover {
-    color: #f5c842;
-    cursor: pointer;
-}
-
-.footer a {
-    text-decoration: none;
-    color: #ddd;
-  
-}
-
-.footer a:visited {
-    color: #ddd;
-      font-size: 16px;
-       margin-bottom:5px;
-}
-
-.footer a:hover {
-    color: #f5c842;
-}
-
-.copyright {
-    text-align: center;
-    background: #312604;
-    color: #ddd;
-    padding: 15px;
-    font-size: 14px;
 }

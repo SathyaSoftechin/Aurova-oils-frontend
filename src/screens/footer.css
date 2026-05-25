@@ -1,0 +1,103 @@
+.footer {
+    display: flex;
+    justify-content: flex-start;   /* align from left */
+    align-items: flex-start;
+    gap: 80px;                     /* space between columns */
+
+    background: #3b2a00;
+    color: #fff;
+
+    padding: 20px 60px;
+}
+
+/* ===== LOGO SECTION ===== */
+.footer-logo-section {
+    width: 220px;
+}
+
+.footer-logo {
+    width: 90px;
+    margin-bottom: 10px;
+}
+
+.footer-logo-section h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.footer-logo-section p {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #ddd;
+}
+
+/* ===== QUICK LINKS & SUPPORT ===== */
+.footer > div:nth-child(2),
+.footer > div:nth-child(3) {
+    width: 150px;
+}
+
+/* ===== CONTACT SECTION ===== */
+.footer > div:nth-child(4) {
+    width: 320px;
+}
+
+.footer > div:nth-child(4) p {
+    line-height: 1.5;
+}
+
+/* ===== HEADINGS ===== */
+.footer h4 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+/* ===== LINKS & TEXT ===== */
+.footer a {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #ddd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer p {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 6px;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* ===== HOVER ===== */
+.footer a:hover {
+    color: #f5c842;
+}
+
+.footer p:hover {
+    color: #f5c842;                  
+}
+
+/* ===== COPYRIGHT ===== */
+.copyright {
+    text-align: center;
+    background: #3b2a00;
+    color: #ddd;
+    padding: 10px;
+    font-size: 12px;
+}
+
+/* ===== RESPONSIVE (optional but useful) ===== */
+@media (max-width: 768px) {
+    .footer {
+        flex-direction: column;
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .footer > div {
+        width: 100% !important;
+    }
+}

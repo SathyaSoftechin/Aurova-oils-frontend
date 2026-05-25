@@ -11,21 +11,70 @@ import {
   FaCog
 } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
-  import { HiOutlineInbox, HiOutlineDocumentText} from "react-icons/hi";
+import { HiOutlineInbox, HiOutlineDocumentText } from "react-icons/hi";
+import { useEffect, useState } from "react";
 
 export default function Reviews() {
 
-  const reviews = [
-    { name: "Renuka", product: "Ground nut oil", rating: 5, comment: "Oils are good" },
-    { name: "Ajay", product: "Sunflower oil", rating: 5, comment: "Rich in Vitamin E" },
-    { name: "Maya", product: "Coconut oil", rating: 5, comment: "Excellent for cooking" },
-    { name: "Vikram", product: "Olive oil", rating: 5, comment: "Heart-healthy option" },
-    { name: "Sita", product: "Avocado oil", rating: 5, comment: "High smoke point" },
-    { name: "Ravi", product: "Sesame oil", rating: 5, comment: "Loaded with antioxidants" },
-    { name: "Priya", product: "Peanut oil", rating: 5, comment: "Ideal for frying" },
-    { name: "Karan", product: "Grapeseed oil", rating: 5, comment: "Subtle flavor" },
-    { name: "Nina", product: "Flaxseed oil", rating: 5, comment: "Omega-3 rich" },
-  ];
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  //  Fetch reviews
+  useEffect(() => {
+    fetchReviews();
+  }, []);
+
+  const fetchReviews = async () => {
+    const token = localStorage.getItem("token");
+    setLoading(true);
+
+    try {
+      const res = await fetch("http://18.61.100.138:8080/api/reviews/admin", {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(text);
+      }
+
+      const data = await res.json();
+      setReviews(data);
+
+    } catch (err) {
+      console.error("Error fetching reviews:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  //  Delete review
+  const deleteReview = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this review?")) return;
+    const token = localStorage.getItem("token");
+
+    try {
+      const res = await fetch(`http://18.61.100.138:8080/api/reviews/${id}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      if (res.ok) {
+        alert("Deleted successfully");
+        fetchReviews();
+      } else {
+        const msg = await res.text();
+        alert(msg);
+      }
+
+    } catch (err) {
+      console.error(err);
+    }
+  };
 
   return (
     <div className="dashboard-layout">
@@ -50,13 +99,14 @@ export default function Reviews() {
         <NavLink to="/customers" className="menu">
           <FaUsers /> Customers
         </NavLink>
-<NavLink to="/reviews" className="menu">
-  <HiOutlineInbox /> Reviews
-</NavLink>
 
-<NavLink to="/content" className="menu">
-  <HiOutlineDocumentText /> Content management
-</NavLink>
+        <NavLink to="/reviews" className="menu">
+          <HiOutlineInbox /> Reviews
+        </NavLink>
+
+        <NavLink to="/content" className="menu">
+          <HiOutlineDocumentText /> Content management
+        </NavLink>
 
         <NavLink to="/settings" className="menu">
           <FaCog /> Settings
@@ -69,12 +119,12 @@ export default function Reviews() {
 
         {/* TOPBAR */}
         <div className="topbar">
-          <input placeholder="Search here...................." className="search"/>
+          <input placeholder="Search here...................." className="search" />
 
           <div className="top-icons">
-            <FaBell/>
-            <FaUser/>
-            <FaSignOutAlt/>
+            <FaBell />
+            <FaUser />
+            <FaSignOutAlt />
           </div>
         </div>
 
@@ -90,6 +140,8 @@ export default function Reviews() {
             <input type="text" placeholder="Enter date" />
           </div>
 
+          {loading && <p style={{ padding: "10px" }}>Loading reviews...</p>}
+
           {/* TABLE */}
           <table className="reviews-table">
 
@@ -97,30 +149,53 @@ export default function Reviews() {
               <tr>
                 <th>Customer</th>
                 <th>Product</th>
-                <th>Rating</th>
-                <th>Comments</th>
-                <th>Delete</th>
+                <th>Packaging</th>
+                <th>Delivery</th>
+                <th>Support</th>
+                <th>Overall</th>
+                <th>Comment</th>
+                <th>Date</th>
+                <th>Action</th>
               </tr>
             </thead>
 
             <tbody>
 
-              {reviews.map((r, i) => (
-                <tr key={i}>
-                  <td>{r.name}</td>
-                  <td>{r.product}</td>
-
-                  <td>
-                    {[...Array(r.rating)].map((_, index) => (
-                      <FaStar key={index} className="star" />
-                    ))}
+              {reviews.length === 0 ? (
+                <tr>
+                  <td colSpan="9" style={{ textAlign: "center" }}>
+                    No reviews found
                   </td>
-
-                  <td>{r.comment}</td>
-
-                  <td className="delete-btn">Delete</td>
                 </tr>
-              ))}
+              ) : (
+                reviews.map((r) => (
+                  <tr key={r.id}>
+                    <td>{r.userName}</td>
+                    <td>{r.productName}</td>
+
+                    <td>{"⭐".repeat(r.packagingRating)}</td>
+                    <td>{"⭐".repeat(r.deliveryRating)}</td>
+                    <td>{"⭐".repeat(r.supportRating)}</td>
+                    <td><b>{"⭐".repeat(r.overallRating)}</b></td>
+
+                    <td>{r.comment}</td>
+
+                    <td>
+                      {r.createdAt
+                        ? new Date(r.createdAt).toLocaleDateString()
+                        : "-"}
+                    </td>
+
+                    <td
+                      className="delete-btn"
+                      onClick={() => deleteReview(r.id)}
+                      style={{ cursor: "pointer" }}
+                    >
+                      Delete
+                    </td>
+                  </tr>
+                ))
+              )}
 
             </tbody>
 

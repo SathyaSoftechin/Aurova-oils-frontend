@@ -50,9 +50,9 @@ export default function ContentManagement() {
 
         <h2 className="dashboard-logo">Admin</h2>
 
-       <NavLink to="/dashboard" className="menu">
-                   <FaClipboardList /> Dashboard
-                 </NavLink>
+        <NavLink to="/dashboard" className="menu">
+          <FaClipboardList /> Dashboard
+        </NavLink>
 
         <NavLink to="/products" className="menu">
           <FaBox /> Products
@@ -63,7 +63,7 @@ export default function ContentManagement() {
         </NavLink>
 
         <NavLink to="/customers" className="menu">
-          <FaUsers/> Customers
+          <FaUsers /> Customers
         </NavLink>
 
         <NavLink to="/reviews" className="menu">
@@ -85,12 +85,12 @@ export default function ContentManagement() {
 
         {/* TOPBAR */}
         <div className="topbar">
-          <input placeholder="Search here...................." className="search"/>
+          <input placeholder="Search here...................." className="search" />
 
           <div className="top-icons">
-            <FaBell/>
-            <FaUser/>
-            <FaSignOutAlt/>
+            <FaBell />
+            <FaUser />
+            <FaSignOutAlt />
           </div>
         </div>
 
@@ -108,7 +108,7 @@ export default function ContentManagement() {
 
                 <div className="img-box">
                   <img src={p.img} alt="" />
-                  <FaHeart className="heart"/>
+                  <FaHeart className="heart" />
                 </div>
 
                 <div className="card-body">

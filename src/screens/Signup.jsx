@@ -13,7 +13,7 @@ function Signup() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
-  const BASE_URL = "http://192.168.88.23:8080";
+  const BASE_URL = "http://18.61.100.138:8080";
 
   const handleSignup = async () => {
 
@@ -43,7 +43,7 @@ function Signup() {
 
       if (response.ok) {
         alert("Registration Successful");
-        navigate("/login");
+        navigate("/");
       } else {
         alert(data.message || "Signup Failed");
       }
@@ -66,7 +66,7 @@ function Signup() {
           <h2>Welcome!</h2>
 
           <div className="switch-buttons">
-            <Link to="/login">
+            <Link to="/">
               <button>Log In</button>
             </Link>
 

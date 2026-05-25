@@ -55,6 +55,7 @@
 
 /* ===== SIDEBAR ===== */
 .profile-sidebar-main {
+  height: calc(100vh - 120px);
   width: 250px;
   background: white;
   padding: 20px;
@@ -109,55 +110,59 @@
 .privacy-list li {
   margin-bottom: 10px;
 }
-/* FOOTER */
+/* ===== PRIVACY POLICY IMPROVEMENTS ===== */
 
-.footer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: #312604;
-    color: white;
-    padding: 60px 80px;
-    gap: 40px;
-}
-.footer h3 {
-    font-size: 20px;
+.profile-content-main {
+  line-height: 1.8;
 }
 
-.footer h4 {
-    font-size: 20px;
+.profile-content-main h2 {
+  font-size: 28px;
+  color: #d89c00;
+  margin-bottom: 25px;
 }
 
-.footer p {
-    color: #ddd;
-    transition: 0.3s;
-    font-size: 16px;
+.profile-content-main h4 {
+  margin-top: 25px;
+  margin-bottom: 10px;
+  color: #333;
+  font-size: 18px;
+  border-left: 4px solid #d89c00;
+  padding-left: 10px;
 }
 
-.footer p:hover {
-    color: #f5c842;
-    cursor: pointer;
+.profile-content-main p {
+  margin-bottom: 12px;
+  color: #555;
+  font-size: 15px;
 }
 
-.footer a {
-    text-decoration: none;
-    color: #ddd;
-  
+/* Better list styling */
+.privacy-list {
+  padding-left: 25px;
+  margin-bottom: 10px;
 }
 
-.footer a:visited {
-    color: #ddd;
-      font-size: 16px;
-       margin-bottom:5px;
+.privacy-list li {
+  margin-bottom: 8px;
+  color: #444;
 }
 
-.footer a:hover {
-    color: #f5c842;
+/* Highlight important text */
+.profile-content-main strong {
+  color: #000;
 }
 
-.copyright {
-    text-align: center;
-    background: #312604;
-    color: #ddd;
-    padding: 15px;
-    font-size: 14px;
+/* Section spacing */
+.profile-content-main > * {
+  margin-bottom: 8px;
+}
+
+/* Add subtle divider between sections */
+.profile-content-main h4::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: #eee;
+  margin-top: 8px;
 }

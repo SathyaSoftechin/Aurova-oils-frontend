@@ -5,7 +5,7 @@ import {
   FaSignOutAlt,
   FaBox,
   FaShoppingCart,
- FaUsers ,
+  FaUsers,
   FaCog,
   FaClipboardList
 } from "react-icons/fa";
@@ -36,8 +36,8 @@ export default function Settings() {
         <h2 className="dashboard-logo">Admin</h2>
 
         <NavLink to="/dashboard" className="menu">
-                    <FaClipboardList /> Dashboard
-                  </NavLink>
+          <FaClipboardList /> Dashboard
+        </NavLink>
 
         <NavLink to="/products" className="menu">
           <FaBox /> Products
@@ -48,7 +48,7 @@ export default function Settings() {
         </NavLink>
 
         <NavLink to="/customers" className="menu">
-           <FaUsers />  Customers
+          <FaUsers />  Customers
         </NavLink>
 
         <NavLink to="/reviews" className="menu">
@@ -70,12 +70,12 @@ export default function Settings() {
 
         {/* TOPBAR */}
         <div className="topbar">
-          <input placeholder="Search here...................." className="search"/>
+          <input placeholder="Search here...................." className="search" />
 
           <div className="top-icons">
-            <FaBell/>
-            <FaUser/>
-            <FaSignOutAlt/>
+            <FaBell />
+            <FaUser />
+            <FaSignOutAlt />
           </div>
         </div>
 

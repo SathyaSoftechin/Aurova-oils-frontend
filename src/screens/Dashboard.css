@@ -176,3 +176,30 @@ td {
 .cancel {
   background: #f8d7da;
 }
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.completed {
+  background: #d4edda;
+  color: #28a745;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #ffc107;
+}
+
+.status.cancelled {
+  background: #f8d7da;
+  color: #dc3545;
+}
+
+.status.inprogress {
+  background: #d1ecf1;
+  color: #17a2b8;
+}

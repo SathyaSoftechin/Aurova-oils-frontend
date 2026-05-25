@@ -9,20 +9,40 @@ import {
   FaCog,
   FaClipboardList
 } from "react-icons/fa";
-  import { HiOutlineInbox, HiOutlineDocumentText} from "react-icons/hi";
+import { HiOutlineInbox, HiOutlineDocumentText } from "react-icons/hi";
 import { NavLink } from "react-router-dom";
+import { useEffect, useState } from "react";
+
+const BASE_URL = "http://18.61.100.138:8080";
 
 export default function Customers() {
 
-  const customers = [
-    { date: "05-03-2026", name: "Radhika", email: "radhika@gmail.com", mobile: "+919845362745", orders: 12 },
-    { date: "06-03-2026", name: "Amit", email: "amit@yahoo.com", mobile: "+919876543210", orders: 8 },
-    { date: "07-03-2026", name: "Sneha", email: "sneha@hotmail.com", mobile: "+919834567890", orders: 20 },
-    { date: "08-03-2026", name: "Karan", email: "karan@outlook.com", mobile: "+919823456789", orders: 15 },
-    { date: "09-03-2026", name: "Priya", email: "priya@gmail.com", mobile: "+919812345678", orders: 10 },
-    { date: "10-03-2026", name: "Vikram", email: "vikram@gmail.com", mobile: "+919801234567", orders: 5 },
-    { date: "11-03-2026", name: "Anjali", email: "anjali@gmail.com", mobile: "+919890123456", orders: 18 },
-  ];
+  // 🔥 STATE (instead of static array)
+  const [customers, setCustomers] = useState([]);
+
+  // 🔥 FETCH CUSTOMERS FROM BACKEND
+  const fetchCustomers = async () => {
+    const token = localStorage.getItem("token");
+
+    try {
+      const res = await fetch(`${BASE_URL}/api/admin/dashboard/customers`, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+
+      const data = await res.json();
+      setCustomers(data);
+
+    } catch (err) {
+      console.error("Customers error", err);
+    }
+  };
+
+  // 🔥 CALL API
+  useEffect(() => {
+    fetchCustomers();
+  }, []);
 
   return (
     <div className="dashboard-layout">
@@ -48,14 +68,13 @@ export default function Customers() {
           <FaUsers /> Customers
         </NavLink>
 
-       
         <NavLink to="/reviews" className="menu">
-           <HiOutlineInbox /> Reviews
+          <HiOutlineInbox /> Reviews
         </NavLink>
-         
-         <NavLink to="/content" className="menu">
-  <HiOutlineDocumentText /> Content management
-</NavLink>
+
+        <NavLink to="/content" className="menu">
+          <HiOutlineDocumentText /> Content management
+        </NavLink>
 
         <NavLink to="/settings" className="menu">
           <FaCog /> Settings
@@ -68,12 +87,12 @@ export default function Customers() {
 
         {/* TOPBAR */}
         <div className="topbar">
-          <input placeholder="Search here...................." className="search"/>
+          <input placeholder="Search here...................." className="search" />
 
           <div className="top-icons">
-            <FaBell/>
-            <FaUser/>
-            <FaSignOutAlt/>
+            <FaBell />
+            <FaUser />
+            <FaSignOutAlt />
           </div>
         </div>
 
@@ -103,15 +122,25 @@ export default function Customers() {
             </thead>
 
             <tbody>
-              {customers.map((c, i) => (
-                <tr key={i}>
-                  <td>{c.date}</td>
-                  <td>{c.name}</td>
-                  <td>{c.email}</td>
-                  <td>{c.mobile}</td>
-                  <td>{c.orders}</td>
+
+              {customers.length === 0 ? (
+                <tr>
+                  <td colSpan="5">No customers found</td>
                 </tr>
-              ))}
+              ) : (
+                customers.map((c, i) => (
+                  <tr key={i}>
+                    <td>
+                      {c.date ? new Date(c.date).toLocaleDateString() : "-"}
+                    </td>
+                    <td>{c.name}</td>
+                    <td>{c.email}</td>
+                    <td>{c.mobile}</td>
+                    <td>{c.orders || 0}</td>
+                  </tr>
+                ))
+              )}
+
             </tbody>
 
           </table>

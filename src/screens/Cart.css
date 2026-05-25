@@ -105,8 +105,15 @@ padding:40px 30px;  /* balanced padding */
 background:linear-gradient(135deg,#ffffff,#fff6dc);
 border-radius:20px;
 }
-.cart-container h1{
-margin-bottom:15px;
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.cart-header h1 {
+  margin: 0; /* IMPORTANT */
 }
 /* GRID LAYOUT */
 
@@ -342,56 +349,71 @@ margin-top:12px;
 color:#666;
 font-size:13px;
 }
-/* FOOTER */
 
-.footer {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    background: #312604;
-    color: white;
-    padding: 60px 80px;
-    gap: 40px;
-}
-.footer h3 {
-    font-size: 20px;
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
-.footer h4 {
-    font-size: 20px;
+.clear-btn {
+  padding: 8px 18px;
+background: #fff64d;
+  color: rgb(12, 11, 11);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
 }
 
-.footer p {
-    color: #ddd;
-    transition: 0.3s;
-    font-size: 16px;
-     margin-bottom:5px;
+.clear-btn:hover {
+  background: #e60000;
 }
 
-.footer p:hover {
-    color: #f5c842;
-    cursor: pointer;
+.address-card {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #f5f5f5;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.2s;
 }
 
-.footer a {
-    text-decoration: none;
-    color: #ddd;
-  
+.address-card:hover {
+  border-color: #d4a017;
 }
 
-.footer a:visited {
-    color: #ddd;
-      font-size: 16px;
-      
+.address-card.selected {
+  border: 2px solid #d4a017;
+  background: #fff7e6;
 }
 
-.footer a:hover {
-    color: #f5c842;
+.save-address-btn {
+  margin-top: 10px;
+  padding: 10px;
+  width: 100%;
+  background: #d4a017;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-.copyright {
-    text-align: center;
-    background: #312604;
-    color: #ddd;
-    padding: 15px;
-    font-size: 14px;
+.save-address-btn:hover {
+  background: #b88a0f;
+}
+
+.new-address-form {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cancel-btn {
+  background: #ccc;
+  color: black;
 }

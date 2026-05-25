@@ -1,0 +1,133 @@
+.order-details-page {
+  padding: 40px 80px;
+  background: #f5f6f8;
+  min-height: 100vh;
+}
+
+/* TITLE */
+.order-details-page h2 {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+/* ===== ORDER SUMMARY ===== */
+.order-summary-card {
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 16px;
+  margin-bottom: 30px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+/* ROWS */
+.order-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.order-row:last-child {
+  border-bottom: none;
+}
+
+.order-row span {
+  color: #666;
+}
+
+.order-row b {
+  font-weight: 600;
+}
+
+/* STATUS BADGE */
+.status {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.cancelled {
+  background: #fdecea;
+  color: #d32f2f;
+}
+
+.status.delivered {
+  background: #e6f4ea;
+  color: #2e7d32;
+}
+
+/* ===== ITEMS ===== */
+.items-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ITEM CARD */
+.item-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  padding: 18px 20px;
+  border-radius: 14px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  transition: 0.2s;
+}
+
+.item-card:hover {
+  transform: translateY(-2px);
+}
+
+/* IMAGE */
+.item-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+/* INFO */
+.item-info {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.item-info h4 {
+  margin-bottom: 5px;
+  font-size: 16px;
+}
+
+.item-info p {
+  color: #555;
+  font-size: 14px;
+}
+
+/* PRICE */
+.item-total {
+  font-weight: bold;
+  font-size: 18px;
+  color: #000;
+}
+
+/* ===== TOTAL BOX ===== */
+.total-box {
+  margin-top: 30px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.total-box span {
+  background: #fff;
+  padding: 15px 25px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
